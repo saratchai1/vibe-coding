@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>ประมาณค่าไฟเครื่องจักร</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#123349;font:17px/1.6 system-ui,sans-serif;margin:5vh auto;padding:0 16px;max-width:740px}
+main,section{background:white;border-radius:18px;padding:clamp(16px,4vw,34px);margin-bottom:16px}
+h1,h2,p{margin:0 0 12px}h1{font-size:1.65rem}small{color:#086859;font-weight:bold;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px}
+input,select,button,.file{font:inherit;padding:10px;border:1px solid #8ca2aa;border-radius:8px;background:white;color:inherit;max-width:100%}
+input,select{width:100%}button,.file{cursor:pointer;margin:12px 0 4px}button.primary{background:#00695c;color:white;padding-inline:22px}
+output{display:block;background:#dcf6eb;padding:14px;border-radius:9px;font-size:1.25rem;font-weight:bold;margin:12px 0}
+output.bad{background:#ffe3da;color:#95290b}ol{padding-left:24px}li{border-bottom:1px solid #dde7ea;padding:8px 0;overflow-wrap:anywhere}
+</style>
+<nav style="margin-bottom:16px"><a href="index.html">← บทเรียน</a> · <a href="index.html#lab">แบบฝึกหัด</a> · <a href="solution.html" download>ดาวน์โหลดโค้ด</a></nav><main>
+<small>ENERGY / 01</small>
+<h1>ประมาณค่าไฟเครื่องจักร</h1>
+<p>ใช้กำลังไฟฟ้าเข้าจริงเฉลี่ยระหว่างเดินเครื่อง อัตราคงที่ ไม่รวมค่าใช้จ่ายอื่น</p>
+<form novalidate>
+<div class="grid">
+<label>กำลังเฉลี่ย<input type="number" name="power" step="any" min="0" value="750"></label>
+<label>หน่วยกำลัง<select name="unit"><option>W</option><option>kW</option></select></label>
+<label>ชั่วโมงต่อวัน<input type="number" name="hours" step="any" min="0" max="24" value="8"></label>
+<label>วันต่อเดือน<input type="number" name="days" min="0" max="31" value="25"></label>
+<label>บาทต่อ kWh<input type="number" name="rate" step="any" min="0" value="4"></label>
+</div>
+<button class="primary">คำนวณ</button> <button type="button" id="save" disabled>บันทึกผล</button>
+</form>
+<output aria-live="polite">กดคำนวณเพื่อดูผล</output>
+กำลัง (kW) × ชั่วโมงต่อวัน × จำนวนวัน × อัตราค่าไฟ
+</main>
+<section>
+<h2>ประวัติ 20 รายการล่าสุด</h2>
+<p>เก็บในเบราว์เซอร์นี้เท่านั้น ควรสำรองก่อนย้ายไฟล์หรือล้างข้อมูล</p>
+<button id="backup">ดาวน์โหลด JSON</button>
+<label>เพิ่มจากไฟล์สำรอง <input id="restore" type="file" accept=".json"></label>
+<p id="status" role="status"></p><ol></ol>
+</section>
+<script>
+const find = selector => document.querySelector(selector)
+const form = find('form'), out = find('output'), save = find('#save')
+const key = 'training.energy.v1'
+const format = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+function calculate({power,unit,hours,days,rate}) {
+  if (![power,hours,days,rate].every(Number.isFinite)) throw Error('กรอกตัวเลขให้ครบทุกช่อง')
+  if (!['W','kW'].includes(unit)) throw Error('ตรวจหน่วยกำลัง')
+  if (power < 0 || rate < 0) throw Error('กำลังและอัตราค่าไฟต้องไม่ติดลบ')
+  if (hours < 0 || hours > 24) throw Error('ระบุชั่วโมงตั้งแต่ 0 ถึง 24')
+  if (!Number.isInteger(days) || days < 0 || days > 31) throw Error('ระบุวันเป็นจำนวนเต็ม 0 ถึง 31')
+  const energy = (unit === 'W' ? power / 1000 : power) * hours * days
+  const cost = energy * rate
+  if (!Number.isFinite(cost)) throw Error('ตัวเลขใหญ่เกินไป')
+  return format(energy) + ' kWh · ' + format(cost) + ' บาท/เดือน'
+}
+let current, rows = []
+function resetResult(){
+  current = null
+  save.disabled = true
+  out.className = ''
+  out.textContent = 'กดคำนวณเพื่อดูผล'
+}
+form.oninput = resetResult
+form.onsubmit = e => {
+  e.preventDefault()
+  resetResult()
+  const values = Object.fromEntries([...form.querySelectorAll('input')].map(i=>[i.name,i.valueAsNumber]))
+  values.unit = form.elements.unit.value
+  try {
+    out.textContent = calculate(values)
+    current = values
+    save.disabled = false
+  } catch (error) {
+    out.className = 'bad'
+    out.textContent = error.message
+  }
+}
+function read(text){
+  const data = JSON.parse(text)
+  if (!Array.isArray(data) || data.length > 20) throw Error()
+  return data.map(({power,unit,hours,days,rate})=>{
+    const row = {power,unit,hours,days,rate}
+    calculate(row)
+    return row
+  })
+}
+function render(){
+  find('ol').replaceChildren(...rows.map(row=>{
+    const li = document.createElement('li')
+    li.textContent = row.power + ' ' + row.unit + ' × ' + row.hours + ' ชม. × ' + row.days + ' วัน @ ' + row.rate + ' บาท/kWh → ' + calculate(row)
+    return li
+  }))
+}
+const note = message => find('#status').textContent = message
+function add(items){
+  if (items.length + rows.length > 20 && !confirm('เกิน 20 รายการ ต้องการตัดรายการเก่าสุดออกหรือไม่')) return
+  rows = items.concat(rows).slice(0,20)
+  render()
+  try {
+    localStorage.setItem(key,JSON.stringify(rows))
+    note('บันทึกแล้ว รวม ' + rows.length + ' รายการ')
+  } catch {note('เก็บได้ชั่วคราว กรุณาดาวน์โหลด JSON ก่อนปิด')}
+}
+try {rows = read(localStorage.getItem(key) || '[]'); render()}
+catch {note('อ่านประวัติไม่ได้ ตรวจไฟล์สำรองก่อนบันทึกใหม่')}
+save.onclick = () => {if(current) add([current])}
+find('#backup').onclick = () => {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(rows)],{type:'application/json'}))
+  a.download = 'energy.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+find('#restore').onchange = async e => {
+  const file = e.target.files[0]
+  if (!file) return
+  e.target.value = ''
+  try {
+    if (file.size > 50000) throw Error()
+    add(read(await file.text()))
+  } catch {note('ไฟล์ไม่ถูกต้องหรือเกิน 50,000 ไบต์ ประวัติเดิมยังอยู่')}
+}
+</script></html>

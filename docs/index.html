@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Vibe Coding สำหรับวิศวกร</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#102e3a;font:17px/1.65 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #d6dfdf}
+nav,main,footer{width:min(1110px,92%);margin:auto}
+nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{padding:15px 0;justify-content:space-between}
+a{color:#00675e;text-underline-offset:4px}
+nav a,.btn{text-decoration:none;font-weight:650}
+nav a{color:#163646;padding:5px 8px}
+nav a[aria-current]{box-shadow:inset 0 -3px #008575}
+.logo{font:bold 20px monospace;letter-spacing:-1px}
+.logo span{background:#0f3745;color:#65e9c4;padding:6px;border-radius:6px}
+main{padding:32px 0}
+.hero{border-radius:22px;background:#103443;color:white;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;overflow:hidden}
+.intro{padding:clamp(22px,4vw,54px)}
+small{color:#007167;font:bold 14px/1.6 monospace;letter-spacing:1px}
+.hero small{color:#74ecc8}
+h1,h2,h3,p{margin:0 0 14px}
+h1{font-size:clamp(32px,4.3vw,60px);line-height:1.24;letter-spacing:-1px;margin:14px 0}
+h1 span{color:#80efd1}
+.hero p{color:#d9e9ec;margin-bottom:25px}
+.btn,button{display:inline-block;font:inherit;font-weight:650;background:#006c61;color:white;border:0;padding:11px 20px;border-radius:9px;cursor:pointer;text-decoration:none}
+.hero .btn{background:#85f3d1;color:#113645}
+.hero a+a{color:white;padding:10px}
+svg{display:block;width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article,fieldset,.sheet{border:1px solid #d5e1e1;background:white;padding:24px;border-radius:15px;min-width:0;margin:0 0 16px}
+.grid a{display:block;text-decoration:none;color:inherit;border-top:1px solid #d5e1e1;padding:12px 0 0;font-weight:bold}
+.grid article{display:flex;flex-direction:column}
+.grid p{flex:1;color:#465d66}
+.grid a:hover,nav a:hover{color:#007266}
+h2{margin-top:26px;font-size:1.5em}
+h3{margin-top:8px}
+.panel{max-width:790px;margin:auto}
+input,textarea{font:inherit;max-width:100%;padding:9px;border-radius:6px;border:1px solid #8da5a5}
+textarea{display:block;width:100%;margin-bottom:16px}
+input[type=radio]{accent-color:#006c61;width:18px;height:18px}
+label{display:block;padding:6px;cursor:pointer}
+label:has(input:checked){background:#ddf6ed}
+legend{font-weight:bold;padding:0 6px}
+output{display:block;font-weight:650;color:#006356;margin:10px 0}
+.wrong{color:#a13412}
+details{padding:18px 0;border-top:1px solid #d5e1e1}
+summary{cursor:pointer;font-weight:bold}
+details p{margin:12px 0}
+footer{padding:20px 0 40px;color:#415c65;border-top:1px solid #ccdada;font-size:15px}
+:focus-visible:not(section){outline:3px solid #ef9621;outline-offset:3px}
+@media(max-width:800px){.grid,.hero{grid-template-columns:1fr}svg{max-width:350px;margin:auto}nav .actions{gap:0;font-size:15px}nav a{padding:5px}main{padding:16px 0}.grid{gap:0}.sheet,fieldset,article{padding:16px}nav{gap:10px}}
+</style>
+<header><nav><a class="logo" href="#home"><span>&lt;/&gt;</span> VIBE CODING</a>
+<div class="actions"><a href="#home">บทเรียน</a><a href="slides.html">สไลด์</a><a href="#lab">แบบฝึกหัด</a><a href="solution.html">แอปตัวอย่าง</a><a href="#quiz">แบบทดสอบ</a></div></nav></header>
+<main>
+<section id="home">
+<div class="hero">
+<div class="intro"><small>WORKSHOP &nbsp; / &nbsp; 6 ชั่วโมง &nbsp; • &nbsp; ระดับเริ่มต้น</small>
+<h1>Vibe Coding<br><span>สำหรับวิศวกร</span></h1>
+<p>เปลี่ยนงานคำนวณที่ทำซ้ำให้เป็นเว็บแอปด้วย AI<br>เริ่มจากค่าไฟเครื่องจักร แล้วสร้างเครื่องมือของคุณเอง</p>
+<div class="actions"><a class="btn" href="slides.html">เปิดสไลด์ 14 หน้า →</a><a href="#lab">ลองทำโจทย์</a></div></div>
+<svg viewBox="0 0 440 360" role="img" aria-label="ภาพเขียนแบบมอเตอร์ไฟฟ้าและสมการพลังงาน">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#a7ffed" opacity=".13"/></pattern></defs>
+<rect width="440" height="360" fill="url(#grid)"/>
+<g stroke="#8ef5d8" stroke-width="2" fill="#104755" stroke-linejoin="round">
+<path d="M69 256h262l45-30H114zM69 256v10h262v-10m0 10 45-30v-10"/>
+<path d="M110 225v25h40v-25m108-16v40h40v-45"/>
+<path d="M136 92H300a65 73 0 0 1 0 146H136z"/>
+<ellipse cx="136" cy="165" rx="64" ry="73"/>
+<ellipse cx="136" cy="165" rx="54" ry="63" fill="#103443"/>
+<ellipse cx="136" cy="165" rx="31" ry="39"/>
+<path d="M56 152h79a10 13 0 0 1 0 26H56z" fill="#91edd3"/>
+<ellipse cx="56" cy="165" rx="10" ry="13"/>
+<path d="M176 100h120m-108 12h120m-112 12h120m-116 12h120m-117 12h120m-118 12h120m-120 12h120m-122 12h120m-123 12h120m-124 12h120m-128 12h120m-132 12h120M301 93q65 70 0 145" fill="none"/>
+<path d="M185 95V54h80v41zM185 54l15-10h80l-15 10m0 41 15-10V44"/>
+<path d="M224 60l-10 16h11l-4 13 16-19h-12l5-10" fill="#ffdb82" stroke="none"/>
+<path d="M38 285h350M38 279v12m350-12v12" stroke-dasharray="5 3"/>
+</g><text x="215" y="322" fill="#ffdb82" text-anchor="middle" font-family="monospace" font-size="19">E [kWh] = P [kW] × t [h]</text>
+</svg></div>
+<h2>เส้นทางการเรียน</h2>
+<div class="grid">
+<article><small>01 / 30 นาที</small><h3>เลือกงานที่ทำซ้ำ</h3><p>เล่าปัญหาให้จบในหนึ่งประโยค แล้ววัดพื้นฐานก่อนเริ่มเรียน</p><a href="#quiz">ทำแบบทดสอบ 6 ข้อ →</a></article>
+<article><small>02 / 60 นาที</small><h3>เขียนข้อกำหนดให้ AI</h3><p>เลือกหน่วย กำหนดช่วงค่า และเตรียมคำตอบอ้างอิง</p><a href="#prompt">ดูคำสั่งพร้อมใช้ →</a></article>
+<article><small>03 / 75 นาที</small><h3>สร้างแอปแรก</h3><p>เปิดไฟล์ฝึก กดคำนวณ แล้วตามหาที่มาของตัวเลขบนจอ</p><a href="starter.html">เปิดแอปฝึกหาบั๊ก →</a></article>
+<article><small>04 / 60 นาที</small><h3>ตรวจสูตรและหน่วย</h3><p>ลองแปลงหน่วย ประเมินค่าไฟ และตรวจผลต่างระหว่างสองแผน</p><a href="#lab">ทำแบบฝึกหัด →</a></article>
+<article><small>05 / 45 นาที</small><h3>บันทึกและกู้ข้อมูล</h3><p>บันทึกสองแผน ดาวน์โหลด JSON แล้วลองนำกลับเข้าแอป</p><a href="solution.html">ลองแอปตัวอย่าง →</a></article>
+<article><small>06 / 90 นาที</small><h3>สร้างแอปของคุณ</h3><p>ออกแบบเครื่องมือหนึ่งหน้าจอ ทดสอบห้ากรณี แล้วให้เพื่อนลอง</p><a href="#project">เปิดใบงานโปรเจกต์ →</a></article>
+</div></section>
+<section id="lab" class="panel" hidden>
+<small>LAB / 04</small><h2>ถ้าลดเวลาเดินเครื่อง จะประหยัดเท่าไร?</h2>
+<p>เครื่องใช้กำลังไฟเฉลี่ย 750 W เดินวันละ 8 ชั่วโมง 25 วันต่อเดือน อัตราคงที่ 4 บาท/kWh ไม่คิดค่าไฟช่วงหยุดและค่าใช้จ่ายอื่น</p>
+<form class="sheet" id="math">
+<label>1. กำลังไฟ (kW) <input type="number" step="any" required></label><output></output>
+<label>2. พลังงานต่อเดือน (kWh) <input type="number" step="any" required></label><output></output>
+<label>3. ค่าไฟเดิม (บาท) <input type="number" step="any" required></label><output></output>
+<label>4. ลดเหลือวันละ 6 ชั่วโมง ประหยัดได้กี่บาทต่อเดือน <input type="number" step="any" required></label><output></output>
+<button>ตรวจคำตอบ</button><output role="status"></output></form>
+<details><summary>โจทย์ต่อยอด • ทำไมแอปฝึกตอบ 600,000 บาท?</summary><p>นำ 750 W ไปคูณเวลาโดยตรงจะได้ Wh แต่ราคาคิดต่อ kWh จึงต้องหารกำลังด้วย 1,000 ก่อน ลองแก้บรรทัด const energy ในไฟล์ฝึก แล้วตรวจซ้ำด้วยชุดทดสอบ</p><a href="starter.html" download>ดาวน์โหลดไฟล์ฝึก</a> · <a href="cases.csv" download>ชุดทดสอบ 13 กรณี</a></details>
+<a class="btn" href="solution.html">เทียบกับแอปตัวอย่าง →</a></section>
+<section id="quiz" class="panel" hidden><small>QUIZ / 5 นาที</small><h2>แบบทดสอบก่อนและหลังเรียน</h2><p>เลือกข้อละหนึ่งคำตอบ เป้าหมาย 5 จาก 6 คะแนน เก็บคะแนนครั้งแรกและล่าสุดในแท็บนี้จนกว่าจะปิดแท็บ</p>
+<p id="scores" role="status"></p><form id="test"><div id="questions"></div><button>ตรวจคะแนน</button> <button type="reset">เริ่มใหม่</button><output role="status"></output></form><button id="clear" type="button">ล้างประวัติคะแนน</button> <a href="#prompt">ไปต่อที่การเขียนคำสั่ง AI →</a></section>
+<section id="prompt" class="panel" hidden><small>PROMPTS / 02</small><h2>จากข้อกำหนดถึงโค้ด</h2><p>เลือกคำสั่งแล้วคัดลอกไปใช้กับ AI ที่องค์กรอนุญาต ใช้ข้อมูลสมมติเท่านั้น</p><div class="sheet" id="library"></div>
+<p>คัดลอกเฉพาะโค้ด HTML ที่ AI ส่งกลับลงไฟล์ my-app.html ด้วยโปรแกรมแก้ข้อความ บันทึกแบบ UTF-8 เปิดในเบราว์เซอร์ แล้วเปลี่ยน 750 W เป็น 0.75 kW ผลต้องเท่าเดิม เก็บสำเนาก่อนแก้ทุกครั้ง</p>
+<a class="btn" href="#lab">ฝึกตรวจผล →</a></section>
+<section id="project" class="panel" hidden><small>PROJECT / 06</small><h2>ออกแบบแอปหนึ่งหน้าจอ</h2>
+<p>เลือกโจทย์ เช่น เวลาเติมถัง 900 L ที่ 30 L/min ต้องได้ 30 นาที หรือของเสีย 7 จาก 350 ชิ้น ต้องได้ 2% ใช้ตัวเลขสมมติ ห้ามใช้ผลฝึกตัดสินใจด้านความปลอดภัย</p>
+<form class="sheet" id="work">
+<label>ใครทำงานอะไรซ้ำ และต้องการผลอะไร<textarea required></textarea></label>
+<label>ข้อมูลเข้า หน่วย และช่วงที่ยอมรับ<textarea required></textarea></label>
+<label>สูตร ที่มา และข้อจำกัด<textarea required></textarea></label>
+<label>ผลคาดและผลจริง 5 กรณี (ปกติ 2 ขอบเขต 1 ว่าง 1 ผิดช่วง 1)<textarea rows="5" required></textarea></label>
+<label>สิ่งที่แก้หลังให้เพื่อนลอง และวิธีย้อนรุ่น<textarea required></textarea></label>
+<p>ดาวน์โหลดก่อนปิดหรือรีเฟรชหน้าเพื่อเก็บคำตอบ</p><button>ดาวน์โหลดใบงาน .txt</button></form><a href="#quiz">ทำแบบทดสอบหลังเรียน →</a></section>
+</main><footer>Vibe Coding สำหรับวิศวกร · คำตอบอยู่ในหน้านี้เท่านั้น ประวัติที่บันทึกในแอปตัวอย่างอยู่ในเบราว์เซอร์ของคุณ</footer>
+<script src="learn.js"></script></html>

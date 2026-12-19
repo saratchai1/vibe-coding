@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>ตามหาบั๊ก • ค่าไฟ</title>
+<style>body{font:20px/1.7 sans-serif;max-width:36rem;margin:6vh auto;padding:1rem;color:#153653}label,output{display:block;margin:1rem 0}input,button{max-width:100%;box-sizing:border-box;font:inherit;padding:.3rem}button{background:#135750;color:white}</style>
+<nav style="margin-bottom:16px"><a href="index.html">← บทเรียน</a> · <a href="index.html#lab">แบบฝึกหัด</a> · <a href="starter.html" download>ดาวน์โหลดโค้ด</a></nav><h1>ค่าไฟต่อเดือน · รุ่นฝึก</h1>
+<p>มีข้อผิดพลาดสำหรับฝึกตรวจผล ห้ามใช้กับงานจริง</p>
+<form id="calc">
+<label>กำลังเฉลี่ย (W) <input name="watts" type="number" value="750"></label>
+<label>ชั่วโมง/วัน <input name="hours" type="number" value="8"></label>
+<label>วัน/เดือน <input name="days" type="number" value="25"></label>
+<label>บาท/kWh <input name="rate" type="number" value="4"></label>
+<button>คำนวณ</button>
+</form>
+<output id="result"></output>
+<script>
+document.querySelector('#calc').onsubmit = event => {
+  event.preventDefault()
+  const data = new FormData(event.target)
+  const energy = data.get('watts') * data.get('hours') * data.get('days')
+  document.querySelector('#result').textContent = energy * data.get('rate') + ' บาท'
+}
+</script></html>
