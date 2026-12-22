@@ -3,8 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Vibe Coding สำหรับวิศวกร</title>
+<meta name="description" content="บทเรียน 6 ชั่วโมงสำหรับวิศวกรเริ่มต้น ใช้ AI สร้างเว็บแอปคำนวณและตรวจสูตรเอง มีสไลด์ แบบฝึกหัด แบบทดสอบ และแอปตัวอย่าง">
+<meta property="og:title" content="Vibe Coding สำหรับวิศวกร">
+<meta property="og:description" content="เปลี่ยนงานคำนวณที่ทำซ้ำให้เป็นเว็บแอปด้วย AI แล้วตรวจผลเอง">
+<meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:#f4f6f5;color:#102e3a;font:17px/1.65 system-ui,sans-serif}
 header{background:white;border-bottom:1px solid #d6dfdf}
 nav,main,footer{width:min(1110px,92%);margin:auto}
@@ -43,13 +48,16 @@ textarea{display:block;width:100%;margin-bottom:16px}
 input[type=radio]{accent-color:#006c61;width:18px;height:18px}
 label{display:block;padding:6px;cursor:pointer}
 label:has(input:checked){background:#ddf6ed}
-legend{font-weight:bold;padding:0 6px}
+legend{float:left;width:100%;font-weight:bold;padding:0 6px 6px}
+legend+*{clear:both}
+.keep{white-space:nowrap}
 output{display:block;font-weight:650;color:#006356;margin:10px 0}
 .wrong{color:#a13412}
 details{padding:18px 0;border-top:1px solid #d5e1e1}
 summary{cursor:pointer;font-weight:bold}
 details p{margin:12px 0}
 footer{padding:20px 0 40px;color:#415c65;border-top:1px solid #ccdada;font-size:15px}
+section:focus{outline:none}
 :focus-visible:not(section){outline:3px solid #ef9621;outline-offset:3px}
 @media(max-width:800px){.grid,.hero{grid-template-columns:1fr}svg{max-width:350px;margin:auto}nav .actions{gap:0;font-size:15px}nav a{padding:5px}main{padding:16px 0}.grid{gap:0}.sheet,fieldset,article{padding:16px}nav{gap:10px}}
 </style>
@@ -100,7 +108,7 @@ footer{padding:20px 0 40px;color:#415c65;border-top:1px solid #ccdada;font-size:
 <button>ตรวจคำตอบ</button><output role="status"></output></form>
 <details><summary>โจทย์ต่อยอด • ทำไมแอปฝึกตอบ 600,000 บาท?</summary><p>นำ 750 W ไปคูณเวลาโดยตรงจะได้ Wh แต่ราคาคิดต่อ kWh จึงต้องหารกำลังด้วย 1,000 ก่อน ลองแก้บรรทัด const energy ในไฟล์ฝึก แล้วตรวจซ้ำด้วยชุดทดสอบ</p><a href="starter.html" download>ดาวน์โหลดไฟล์ฝึก</a> · <a href="cases.csv" download>ชุดทดสอบ 13 กรณี</a></details>
 <a class="btn" href="solution.html">เทียบกับแอปตัวอย่าง →</a></section>
-<section id="quiz" class="panel" hidden><small>QUIZ / 5 นาที</small><h2>แบบทดสอบก่อนและหลังเรียน</h2><p>เลือกข้อละหนึ่งคำตอบ เป้าหมาย 5 จาก 6 คะแนน เก็บคะแนนครั้งแรกและล่าสุดในแท็บนี้จนกว่าจะปิดแท็บ</p>
+<section id="quiz" class="panel" hidden><small>QUIZ / 5 นาที</small><h2>แบบทดสอบก่อนและหลังเรียน</h2><p>เลือกข้อละหนึ่งคำตอบ เป้าหมาย 5 จาก 6 คะแนน เก็บคะแนนครั้งแรกและล่าสุดใน<span class="keep">แท็บนี้</span>จนกว่าจะปิด<span class="keep">แท็บ</span></p>
 <p id="scores" role="status"></p><form id="test"><div id="questions"></div><button>ตรวจคะแนน</button> <button type="reset">เริ่มใหม่</button><output role="status"></output></form><button id="clear" type="button">ล้างประวัติคะแนน</button> <a href="#prompt">ไปต่อที่การเขียนคำสั่ง AI →</a></section>
 <section id="prompt" class="panel" hidden><small>PROMPTS / 02</small><h2>จากข้อกำหนดถึงโค้ด</h2><p>เลือกคำสั่งแล้วคัดลอกไปใช้กับ AI ที่องค์กรอนุญาต ใช้ข้อมูลสมมติเท่านั้น</p><div class="sheet" id="library"></div>
 <p>คัดลอกเฉพาะโค้ด HTML ที่ AI ส่งกลับลงไฟล์ my-app.html ด้วยโปรแกรมแก้ข้อความ บันทึกแบบ UTF-8 เปิดในเบราว์เซอร์ แล้วเปลี่ยน 750 W เป็น 0.75 kW ผลต้องเท่าเดิม เก็บสำเนาก่อนแก้ทุกครั้ง</p>

@@ -31,13 +31,15 @@ function show(n){
  index = Math.max(0,Math.min(pages.length-1,n))
  pages.forEach((page,i)=>page.hidden=i!==index)
  document.querySelector('span').textContent = (index+1)+' / '+pages.length
+ history.replaceState(null,'','#'+index)
  window.scrollTo(0,0)
 }
 document.querySelector('#prev').onclick=()=>show(index-1)
 document.querySelector('#next').onclick=()=>show(index+1)
 document.onkeydown=e=>{
- if(e.key==='ArrowRight') show(index+1)
- if(e.key==='ArrowLeft') show(index-1)
+ if(e.altKey||e.ctrlKey||e.metaKey) return
+ if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(index+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}
 }
-show(0)
+show(Number(location.hash.slice(1)) || 0)
 </script></html>

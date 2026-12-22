@@ -9,7 +9,7 @@ main,section{background:white;border-radius:18px;padding:clamp(16px,4vw,34px);ma
 h1,h2,p{margin:0 0 12px}h1{font-size:1.65rem}small{color:#086859;font-weight:bold;letter-spacing:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px}
 input,select,button,.file{font:inherit;padding:10px;border:1px solid #8ca2aa;border-radius:8px;background:white;color:inherit;max-width:100%}
-input,select{width:100%}button,.file{cursor:pointer;margin:12px 0 4px}button.primary{background:#00695c;color:white;padding-inline:22px}
+input,select{width:100%}button,.file{cursor:pointer;margin:12px 0 4px}button:disabled{opacity:.45;cursor:not-allowed}label{display:block}button.primary{background:#00695c;color:white;padding-inline:22px}
 output{display:block;background:#dcf6eb;padding:14px;border-radius:9px;font-size:1.25rem;font-weight:bold;margin:12px 0}
 output.bad{background:#ffe3da;color:#95290b}ol{padding-left:24px}li{border-bottom:1px solid #dde7ea;padding:8px 0;overflow-wrap:anywhere}
 </style>
@@ -93,7 +93,7 @@ function render(){
 }
 const note = message => find('#status').textContent = message
 function add(items){
-  if (items.length + rows.length > 20 && !confirm('เกิน 20 รายการ ต้องการตัดรายการเก่าสุดออกหรือไม่')) return
+  if (items.length + rows.length > 20 && !confirm('เกิน 20 รายการ ต้องการตัดรายการเก่าสุดออกหรือไม่')) return note('ยกเลิกแล้ว ประวัติเดิมยังอยู่')
   rows = items.concat(rows).slice(0,20)
   render()
   try {
