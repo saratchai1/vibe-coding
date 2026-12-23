@@ -1,0 +1,17 @@
+id,width_m,length_m,thickness,unit,panels,waste_pct,truck_m3,THB_per_m3,net_m3,order_m3,trips,THB
+A,4,5,120,mm,10,5,6,2500,24.00,25.20,5,63000.00
+B,4,5,12,cm,10,5,6,2500,24.00,25.20,5,63000.00
+C,4,5,0.12,m,10,5,6,2500,24.00,25.20,5,63000.00
+D,4,5,150,mm,10,5,6,2500,30.00,31.50,6,78750.00
+E,1.5,2.5,100,mm,1,0,6,2500,0.38,0.38,1,937.50
+F,3,4,100,mm,10,0,6,2500,12.00,12.00,2,30000.00
+G,10,10,500,mm,1,20,6,0,50.00,60.00,10,0.00
+H,3,3,50,mm,1,0,3,2000,0.45,0.45,1,900.00
+I,4,5,120,m,10,5,6,2500,error,error,error,error
+J,4,5,12,mm,10,5,6,2500,error,error,error,error
+K,4,5,,mm,10,5,6,2500,error,error,error,error
+L,4000,5,120,mm,10,5,6,2500,error,error,error,error
+M,4,5,120,mm,2.5,5,6,2500,error,error,error,error
+N,4,5,120,mm,10,21,6,2500,error,error,error,error
+O,4,5,120,mm,10,,6,2500,error,error,error,error
+P,4,5,120,mm,10,5,6,-1,error,error,error,error

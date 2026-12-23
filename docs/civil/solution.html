@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>ประมาณคอนกรีตพื้น</title>
+<style>
+*{box-sizing:border-box}body{background:#eef0ef;color:#1b2b3d;font:17px/1.6 system-ui,sans-serif;margin:5vh auto;padding:0 16px;max-width:740px}a{color:#1d4f91}
+main,section{background:white;border-radius:18px;padding:clamp(16px,4vw,34px);margin-bottom:16px}
+h1,h2,p{margin:0 0 12px}h1{font-size:1.65rem}small{color:#9a4600;font-weight:bold;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px}
+input,select,button{font:inherit;padding:10px;border:1px solid #8c9aa8;border-radius:8px;background:white;color:inherit;max-width:100%}
+input,select{width:100%}button{cursor:pointer;margin:12px 0 4px}button:disabled{opacity:.45;cursor:not-allowed}label{display:block}button.primary{background:#1d4f91;color:white;padding-inline:22px}
+output{display:block;background:#e3edf9;padding:14px;border-radius:9px;font-size:1.25rem;font-weight:bold;margin:12px 0}
+output.bad{background:#ffe3da;color:#95290b}ol{padding-left:24px}li{border-bottom:1px solid #dde3ea;padding:8px 0;overflow-wrap:anywhere}
+</style>
+<nav style="margin-bottom:16px"><a href="index.html">← บทเรียน</a> · <a href="index.html#lab">แบบฝึกหัด</a> · <a href="solution.html" download>ดาวน์โหลดโค้ด</a></nav><main>
+<small>CONCRETE / 01</small>
+<h1>ประมาณคอนกรีตพื้น</h1>
+<p>แผ่นพื้นตันสี่เหลี่ยมหนาเท่ากัน ไม่หักช่องเปิด ไม่รวมคาน หัวเสา แบบหล่อ เหล็กเสริม ค่าปั๊ม และภาษี ใช้ฝึกเท่านั้น</p>
+<form novalidate>
+<div class="grid">
+<label>กว้างต่อแผง (m)<input type="number" name="width" step="any" min="0.1" max="50" value="4"></label>
+<label>ยาวต่อแผง (m)<input type="number" name="length" step="any" min="0.1" max="50" value="5"></label>
+<label>ความหนา<input type="number" name="thickness" step="any" min="0" value="120"></label>
+<label>หน่วยความหนา<select name="unit"><option>mm</option><option>cm</option><option>m</option></select></label>
+<label>จำนวนแผง<input type="number" name="panels" min="1" max="200" value="10"></label>
+<label>เผื่อสูญเสีย (%)<input type="number" name="waste" step="any" min="0" max="20" value="5"></label>
+<label>รถขนได้ (m³/เที่ยว)<input type="number" name="truck" step="any" min="1" max="12" value="6"></label>
+<label>ราคา (บาท/m³)<input type="number" name="price" step="any" min="0" value="2500"></label>
+</div>
+<button class="primary">คำนวณ</button> <button type="button" id="save" disabled>บันทึกผล</button>
+</form>
+<output aria-live="polite">กดคำนวณเพื่อดูผล</output>
+กว้าง × ยาว × หนา (m) × จำนวนแผง × (1 + เผื่อ ÷ 100)
+</main>
+<section>
+<h2>ประวัติ 20 รายการล่าสุด</h2>
+<p>เก็บในเบราว์เซอร์นี้เท่านั้น ควรสำรองก่อนย้ายไฟล์หรือล้างข้อมูล</p>
+<button id="backup">ดาวน์โหลด JSON</button>
+<label>เพิ่มจากไฟล์สำรอง <input id="restore" type="file" accept=".json"></label>
+<p id="status" role="status"></p><ol></ol>
+</section>
+<script>
+const find = selector => document.querySelector(selector)
+const form = find('form'), out = find('output'), save = find('#save')
+const key = 'training.civil.slab.v1'
+const perMetre = {mm:1000, cm:100, m:1}
+const format = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+function calculate({width,length,thickness,unit,panels,waste,truck,price}) {
+  if (![width,length,thickness,panels,waste,truck,price].every(Number.isFinite)) throw Error('กรอกตัวเลขให้ครบทุกช่อง ถ้าไม่เผื่อให้ใส่ 0')
+  if (!Object.hasOwn(perMetre, unit)) throw Error('ตรวจหน่วยความหนา')
+  if ([width,length].some(side => side < 0.1 || side > 50)) throw Error('กว้างและยาวต้องอยู่ระหว่าง 0.1 ถึง 50 m ตรวจว่าไม่ได้กรอกเป็นมิลลิเมตร')
+  const metres = thickness / perMetre[unit]
+  if (metres < 0.05 || metres > 0.5) throw Error('ความหนา ' + thickness + ' ' + unit + ' อยู่นอกช่วง 50 ถึง 500 mm ตรวจหน่วยที่เลือก')
+  if (!Number.isInteger(panels) || panels < 1 || panels > 200) throw Error('ระบุจำนวนแผงเป็นจำนวนเต็ม 1 ถึง 200')
+  if (waste < 0 || waste > 20) throw Error('ระบุเผื่อสูญเสียตั้งแต่ 0 ถึง 20%')
+  if (truck < 1 || truck > 12) throw Error('ระบุความจุรถตั้งแต่ 1 ถึง 12 m³ ต่อเที่ยว')
+  if (price < 0) throw Error('ราคาต้องไม่ติดลบ')
+  const net = width * length * metres * panels
+  const order = net * (1 + waste / 100)
+  // 12 m³ อาจเก็บเป็น 12.000000000000002 จึงตัดเศษจิ๋วก่อนปัดขึ้นเป็นเที่ยว
+  const trips = Math.ceil(Number((order / truck).toFixed(6)))
+  const cost = order * price
+  if (!Number.isFinite(cost)) throw Error('ตัวเลขใหญ่เกินไป')
+  return 'สุทธิ ' + format(net) + ' m³ · สั่ง ' + format(order) + ' m³ · ' + trips + ' เที่ยว · ' + format(cost) + ' บาท'
+}
+let current, rows = []
+function resetResult(){
+  current = null
+  save.disabled = true
+  out.className = ''
+  out.textContent = 'กดคำนวณเพื่อดูผล'
+}
+form.oninput = resetResult
+form.onsubmit = e => {
+  e.preventDefault()
+  resetResult()
+  const values = Object.fromEntries([...form.querySelectorAll('input')].map(i=>[i.name,i.valueAsNumber]))
+  values.unit = form.elements.unit.value
+  try {
+    out.textContent = calculate(values)
+    current = values
+    save.disabled = false
+  } catch (error) {
+    out.className = 'bad'
+    out.textContent = error.message
+  }
+}
+function read(text){
+  const data = JSON.parse(text)
+  if (!Array.isArray(data) || data.length > 20) throw Error()
+  return data.map(({width,length,thickness,unit,panels,waste,truck,price})=>{
+    const row = {width,length,thickness,unit,panels,waste,truck,price}
+    calculate(row)
+    return row
+  })
+}
+function render(){
+  find('ol').replaceChildren(...rows.map(row=>{
+    const li = document.createElement('li')
+    li.textContent = row.width + ' × ' + row.length + ' m หนา ' + row.thickness + ' ' + row.unit + ' × ' + row.panels + ' แผง เผื่อ ' + row.waste + '% รถ ' + row.truck + ' m³ @ ' + row.price + ' บาท/m³ → ' + calculate(row)
+    return li
+  }))
+}
+const note = message => find('#status').textContent = message
+function add(items){
+  if (items.length + rows.length > 20 && !confirm('เกิน 20 รายการ ต้องการตัดรายการเก่าสุดออกหรือไม่')) return note('ยกเลิกแล้ว ประวัติเดิมยังอยู่')
+  rows = items.concat(rows).slice(0,20)
+  render()
+  try {
+    localStorage.setItem(key,JSON.stringify(rows))
+    note('บันทึกแล้ว รวม ' + rows.length + ' รายการ')
+  } catch {note('เก็บได้ชั่วคราว กรุณาดาวน์โหลด JSON ก่อนปิด')}
+}
+try {rows = read(localStorage.getItem(key) || '[]'); render()}
+catch {note('อ่านประวัติไม่ได้ ตรวจไฟล์สำรองก่อนบันทึกใหม่')}
+save.onclick = () => {if(current) add([current])}
+find('#backup').onclick = () => {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(rows)],{type:'application/json'}))
+  a.download = 'slab.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+find('#restore').onchange = async e => {
+  const file = e.target.files[0]
+  if (!file) return
+  e.target.value = ''
+  try {
+    if (file.size > 50000) throw Error()
+    add(read(await file.text()))
+  } catch {note('ไฟล์ไม่ถูกต้องหรือเกิน 50,000 ไบต์ ประวัติเดิมยังอยู่')}
+}
+</script></html>
